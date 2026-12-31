@@ -132,4 +132,4 @@ The two decision files must stay unchanged:
 
 ## Voiceover
 
-[TODO: Add the voiceover disclosure after the narration voice is selected.]
+The demo video narration is generated with ElevenLabs text-to-speech, an AI voice.
