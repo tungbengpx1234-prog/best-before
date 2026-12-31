@@ -4,7 +4,7 @@ export function renderDemoHtml(): string {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Best Before — 4-Step Demo (Preview)</title>
+<title>Best Before — 4-Step Demo</title>
 <style>
   :root {
     --bg: #f7f8fa; --card: #ffffff; --ink: #111827; --muted: #4b5563; --line: #d1d5db;
@@ -81,7 +81,7 @@ export function renderDemoHtml(): string {
 </head>
 <body>
 <header>
-  <h1>Best Before — 4-Step Demo (Preview)</h1>
+  <h1>Best Before — 4-Step Demo</h1>
   <p>Checks whether a stored fix still applies before a support agent reuses it across agents via Meko Cloud.</p>
 </header>
 
@@ -181,7 +181,7 @@ export function renderDemoHtml(): string {
         <thead>
           <tr>
             <th>Run</th><th>Agent</th><th>Decision</th><th>Memory ID</th>
-            <th>Run time (ms)</th><th>Human wait (ms)</th><th>Tokens (in/out)</th>
+            <th>Run time incl. write (ms)</th><th>Human wait (ms)</th><th>Tokens (in/out)</th>
             <th>Steps (search / model / write / approve)</th>
           </tr>
         </thead>

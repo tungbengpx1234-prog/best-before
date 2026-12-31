@@ -2,6 +2,8 @@
 
 Best Before checks whether a stored fix still applies before a support agent reuses it. Best Before got 88 of 120 outputs fully correct across 40 simulated tickets run three times. It missed our reuse target in every run (10, 11 and 10 of 18, against 16). In 38 of 119 valid outputs, the final decision differed from the model’s first proposal. All 38 matched the answer key. We did not test a version without the label check, so we cannot isolate its effect.
 
+Demo: https://best-before.tungbengpx1.workers.dev/
+
 ## The problem
 
 Support teams see the same problems again and again, and a stored fix is not always still valid. A workaround written for version 2.2 can do damage on 2.4, and the ticket that needs it often reads almost the same as the one that doesn't. In our test, a Meko `context_search` over the 40 simulated tickets took a median of 1.2 s. Finding a stored fix is the easy part. Deciding whether it still applies is the hard part.
