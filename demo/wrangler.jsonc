@@ -1,0 +1,30 @@
+{
+  // Worker name: best-before.
+  // Secrets are not stored here. Set them with: wrangler secret put MEKO_API_KEY
+  // and: wrangler secret put IP_HASH_SALT
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "best-before",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      "binding": "CAPS",
+      "database_name": "best-before-caps",
+      "database_id": "REPLACE_WITH_NEW_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "WORKER_NAME": "best-before",
+    "MEKO_MCP_URL": "https://mcp.mekodata.ai/mcp",
+    "DEMO_MEKO_DATAPACK_ID": "REPLACE_WITH_DEMO_DATAPACK_ID"
+  }
+}

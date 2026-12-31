@@ -1,0 +1,6 @@
+{
+  "seed_schema_version": "best-before-seed-v1",
+  "expected_snapshot_sha256": "ac5538c21faddaf7a81aa33ec13b2b8d94ed679b84ac276e11114175a3e0e04b",
+  "expected_provider_id_map_sha256": "23c84e6cbfb8208cdcddb1b1764c5971921c0dd2e22ff88bc771fb64c661817f",
+  "memory_count": 16
+}

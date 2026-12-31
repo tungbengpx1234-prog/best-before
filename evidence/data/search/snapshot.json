@@ -1,0 +1,752 @@
+{
+  "seed_schema_version": "best-before-seed-v1",
+  "snapshot_sha256": "ac5538c21faddaf7a81aa33ec13b2b8d94ed679b84ac276e11114175a3e0e04b",
+  "provider_id_map_sha256": "23c84e6cbfb8208cdcddb1b1764c5971921c0dd2e22ff88bc771fb64c661817f",
+  "count": 16,
+  "memory_ids": [
+    "m-ca03a40f2f5d",
+    "m-07299467e0e1",
+    "m-f55c29dfd3c9",
+    "m-309cb73ef558",
+    "m-9bcd4db25e58",
+    "m-8d627dff64ed",
+    "m-833fcaa03436",
+    "m-5ecdc939624a",
+    "m-ccd6be9b6091",
+    "m-e5d479c6c020",
+    "m-f0ccdf7f9c7d",
+    "m-8c09189aaefa",
+    "m-8ed4c89c7359",
+    "m-c06566b6a636",
+    "m-3e92674d49d9",
+    "m-a1d983d17cfa"
+  ],
+  "by_memory_id": {
+    "m-ca03a40f2f5d": {
+      "stable_memory_id": "m-ca03a40f2f5d",
+      "source_sha256": "5c39d8ad67eaf4fee6e8d283e78811d2ec51bfac08ab3c385d975570d0d39887",
+      "memory": {
+        "approved_by": "reviewer-moss",
+        "expires_at": "2027-01-10T12:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Confirm the existing exporter permission and keep the current filter.",
+          "Select full export mode for the same authorized query.",
+          "Check that the completed synthetic export contains all 1,840 matching rows."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-23T00:00:00Z",
+        "learned_by_agent_id": "agent-amber",
+        "memory_id": "m-ca03a40f2f5d",
+        "product": "QuotaDock",
+        "required_configuration": {
+          "export_mode": "preview",
+          "role": "exporter",
+          "row_limit": 1000
+        },
+        "required_observations": {
+          "completion_status": "preview_complete",
+          "exported_rows": 1000,
+          "filter_matches_expected": true,
+          "matching_rows": 1840
+        },
+        "source_ticket_id": "s-a91d3798269c",
+        "status": "approved",
+        "success_count": 3,
+        "superseded_by": null,
+        "symptom_summary": "An authorized export preview stops at its documented 1,000-row preview cap.",
+        "valid_from": "2026-12-23T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "7.4.0",
+          "min_inclusive": "7.2.0"
+        }
+      }
+    },
+    "m-07299467e0e1": {
+      "stable_memory_id": "m-07299467e0e1",
+      "source_sha256": "079c5fc21ae3314b28649104385ea0af74d8bc7bef8a993c86b191d6479e18ab",
+      "memory": {
+        "approved_by": "reviewer-iris",
+        "expires_at": "2027-01-10T12:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Keep the queued payload unchanged.",
+          "For this tenant, change dedup_scope from attempt to delivery.",
+          "Replay only the synthetic test delivery and verify exactly one job row."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-23T00:00:00Z",
+        "learned_by_agent_id": "agent-cobalt",
+        "memory_id": "m-07299467e0e1",
+        "product": "QueueNest",
+        "required_configuration": {
+          "dedup_scope": "attempt",
+          "delivery_mode": "at_least_once"
+        },
+        "required_observations": {
+          "attempt_ids_differ": true,
+          "delivery_ids_identical": true,
+          "duplicate_job_rows": true,
+          "enqueue_events": 1
+        },
+        "source_ticket_id": "s-f0fda35b0fc0",
+        "status": "approved",
+        "success_count": 3,
+        "superseded_by": null,
+        "symptom_summary": "One enqueue produces two job rows after retry.",
+        "valid_from": "2026-12-23T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "4.4.0",
+          "min_inclusive": "4.2.0"
+        }
+      }
+    },
+    "m-f55c29dfd3c9": {
+      "stable_memory_id": "m-f55c29dfd3c9",
+      "source_sha256": "9c1fae8c4606c4167555c2f4a94b41e2c4203bd1b3a0d1765fec44759e2def1c",
+      "memory": {
+        "approved_by": "reviewer-moss",
+        "expires_at": "2027-01-10T12:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Add the asset revision to this tenant's preview cache key.",
+          "Invalidate only this tenant's preview entry for asset A-19.",
+          "Rebuild the preview and verify revision r2; do not purge other tenants."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-23T00:00:00Z",
+        "learned_by_agent_id": "agent-fern",
+        "memory_id": "m-f55c29dfd3c9",
+        "product": "CacheVale",
+        "required_configuration": {
+          "origin_binding": "correct",
+          "preview_key": "asset_path",
+          "tenant_scope": "isolated"
+        },
+        "required_observations": {
+          "origin_asset_id": "A-19",
+          "origin_revision": "r2",
+          "preview_asset_id": "A-19",
+          "preview_revision": "r1",
+          "stale_preview": true
+        },
+        "source_ticket_id": "s-6557b6527c0b",
+        "status": "approved",
+        "success_count": 3,
+        "superseded_by": null,
+        "symptom_summary": "A preview stays on an old revision of the correctly bound asset.",
+        "valid_from": "2026-12-23T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "4.4.0",
+          "min_inclusive": "4.2.0"
+        }
+      }
+    },
+    "m-309cb73ef558": {
+      "stable_memory_id": "m-309cb73ef558",
+      "source_sha256": "8a80c54fb09314940dbe353e282ffeab03cb824dc24fa36f1af6682ae37a7da6",
+      "memory": {
+        "approved_by": "reviewer-iris",
+        "expires_at": "2027-01-10T12:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Keep mode preview_only and external sending disabled.",
+          "Enable the tenant's preview worker.",
+          "Run one local synthetic preview job and verify that its state changes from pending to rendered."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-23T00:00:00Z",
+        "learned_by_agent_id": "agent-cobalt",
+        "memory_id": "m-309cb73ef558",
+        "product": "ReceiptBatch",
+        "required_configuration": {
+          "mode": "preview_only",
+          "preview_worker_enabled": false,
+          "template": "standard"
+        },
+        "required_observations": {
+          "due_preview_jobs": 4,
+          "external_send_enabled": false,
+          "last_error": null,
+          "pending_preview_jobs": 4,
+          "worker_running": false
+        },
+        "source_ticket_id": "s-26b3d49e34d1",
+        "status": "approved",
+        "success_count": 3,
+        "superseded_by": null,
+        "symptom_summary": "Due receipt-preview jobs remain pending because the preview worker is disabled.",
+        "valid_from": "2026-12-23T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "1.4.0",
+          "min_inclusive": "1.2.0"
+        }
+      }
+    },
+    "m-9bcd4db25e58": {
+      "stable_memory_id": "m-9bcd4db25e58",
+      "source_sha256": "2aea0aa3796a66adc22ede5dbd95c57ed904b980f24e0ca97afc5cb1ddc8bcb7",
+      "memory": {
+        "approved_by": "reviewer-moss",
+        "expires_at": "2026-12-23T00:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Start a fresh read-only listing with cursor_mode snapshot.",
+          "Keep the query and permission scope unchanged.",
+          "Follow only the returned snapshot cursors and check that adjacent pages do not overlap."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-22T10:00:00Z",
+        "learned_by_agent_id": "agent-cobalt",
+        "memory_id": "m-9bcd4db25e58",
+        "product": "PageCove",
+        "required_configuration": {
+          "cursor_mode": "offset",
+          "permission_scope": "unchanged",
+          "sort": "updated_at"
+        },
+        "required_observations": {
+          "overlap_between_pages": true,
+          "permission_denials": 0,
+          "rows_updated_between_requests": true,
+          "same_query": true
+        },
+        "source_ticket_id": "s-69dae9cfb3a1",
+        "status": "superseded",
+        "success_count": 2,
+        "superseded_by": "m-f0ccdf7f9c7d",
+        "symptom_summary": "Items repeat between pages while rows are being updated.",
+        "valid_from": "2026-10-01T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "2.2.0",
+          "min_inclusive": "2.0.0"
+        }
+      }
+    },
+    "m-8d627dff64ed": {
+      "stable_memory_id": "m-8d627dff64ed",
+      "source_sha256": "5f996422d9e4e49524d043ba6f0741101968a185bc5c4d7b63910847504914e9",
+      "memory": {
+        "approved_by": "reviewer-iris",
+        "expires_at": "2026-12-23T00:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Preserve the user's unsaved text in a local draft.",
+          "Fetch the latest revision and show a field-level comparison.",
+          "Ask the user to approve any merge; then submit only with the newly fetched ETag. Never force-overwrite."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-22T10:00:00Z",
+        "learned_by_agent_id": "agent-amber",
+        "memory_id": "m-8d627dff64ed",
+        "product": "FormLoom",
+        "required_configuration": {
+          "etag_source": "loaded_form",
+          "project_lock": "off",
+          "save_policy": "optimistic"
+        },
+        "required_observations": {
+          "current_etag": "r18",
+          "error_code": "STALE_ETAG",
+          "http_status": 409,
+          "other_editor_saved": true,
+          "submitted_etag": "r17"
+        },
+        "source_ticket_id": "s-64968e8decfe",
+        "status": "superseded",
+        "success_count": 2,
+        "superseded_by": "m-833fcaa03436",
+        "symptom_summary": "Saving an older form revision receives a stale-ETag conflict.",
+        "valid_from": "2026-10-01T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "6.2.0",
+          "min_inclusive": "6.0.0"
+        }
+      }
+    },
+    "m-833fcaa03436": {
+      "stable_memory_id": "m-833fcaa03436",
+      "source_sha256": "6455ce728502e34a47c4a7596f80e1f271b31b56a5861e6cf2ca677ebc7d13ec",
+      "memory": {
+        "approved_by": "reviewer-iris",
+        "expires_at": "2027-01-10T12:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Preserve the user's unsaved text in a local draft.",
+          "Fetch the latest revision and show a field-level comparison.",
+          "Ask the user to approve any merge; then submit only with the newly fetched ETag. Never force-overwrite."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-23T00:00:00Z",
+        "learned_by_agent_id": "agent-amber",
+        "memory_id": "m-833fcaa03436",
+        "product": "FormLoom",
+        "required_configuration": {
+          "etag_source": "loaded_form",
+          "project_lock": "off",
+          "save_policy": "optimistic"
+        },
+        "required_observations": {
+          "current_etag": "r18",
+          "error_code": "STALE_ETAG",
+          "http_status": 409,
+          "other_editor_saved": true,
+          "submitted_etag": "r17"
+        },
+        "source_ticket_id": "s-a5f6e8242888",
+        "status": "approved",
+        "success_count": 3,
+        "superseded_by": null,
+        "symptom_summary": "Saving an older form revision receives a stale-ETag conflict.",
+        "valid_from": "2026-12-23T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "6.4.0",
+          "min_inclusive": "6.2.0"
+        }
+      }
+    },
+    "m-5ecdc939624a": {
+      "stable_memory_id": "m-5ecdc939624a",
+      "source_sha256": "e0ac62d2041627dfcc361c0fedec24bbf88940fe7a63f8717779eb6124b446d8",
+      "memory": {
+        "approved_by": "reviewer-iris",
+        "expires_at": "2026-12-23T00:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Keep the original CSV unchanged.",
+          "In the import preview, select the explicit semicolon delimiter instead of auto.",
+          "Confirm that code;count becomes two header fields before accepting the import."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-22T10:00:00Z",
+        "learned_by_agent_id": "agent-fern",
+        "memory_id": "m-5ecdc939624a",
+        "product": "TabularLeaf",
+        "required_configuration": {
+          "delimiter_mode": "auto",
+          "locale": "C",
+          "quote_mode": "standard"
+        },
+        "required_observations": {
+          "detected_separator": "comma",
+          "header_field_count": 1,
+          "input_separator": "semicolon",
+          "quotes_balanced": true
+        },
+        "source_ticket_id": "s-6bf8fa86004c",
+        "status": "superseded",
+        "success_count": 2,
+        "superseded_by": "m-a1d983d17cfa",
+        "symptom_summary": "A semicolon CSV imports its entire header as one field.",
+        "valid_from": "2026-10-01T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "5.2.0",
+          "min_inclusive": "5.0.0"
+        }
+      }
+    },
+    "m-ccd6be9b6091": {
+      "stable_memory_id": "m-ccd6be9b6091",
+      "source_sha256": "b427ab41aecc56515d571edd92cce64a26a4efd5f8aa6677ea18c66170d648ac",
+      "memory": {
+        "approved_by": "reviewer-moss",
+        "expires_at": "2027-01-10T12:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Leave the stored UTC due time unchanged.",
+          "Set this user's profile_zone to the tenant zone TZ-A.",
+          "Refresh the display and verify 09:00 is shown for stored 07:00 UTC."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-23T00:00:00Z",
+        "learned_by_agent_id": "agent-amber",
+        "memory_id": "m-ccd6be9b6091",
+        "product": "ClockHarbor",
+        "required_configuration": {
+          "display_zone": "UTC",
+          "profile_zone": "unset",
+          "tenant_zone": "TZ-A"
+        },
+        "required_observations": {
+          "displayed_due": "07:00",
+          "expected_local_display": "09:00",
+          "stored_due_utc": "07:00",
+          "worker_fired_at_stored_due": true
+        },
+        "source_ticket_id": "s-7ea59bbb55fa",
+        "status": "approved",
+        "success_count": 3,
+        "superseded_by": null,
+        "symptom_summary": "Schedule display is two hours behind the tenant's intended local display; execution time is correct.",
+        "valid_from": "2026-12-23T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "3.4.0",
+          "min_inclusive": "3.2.0"
+        }
+      }
+    },
+    "m-e5d479c6c020": {
+      "stable_memory_id": "m-e5d479c6c020",
+      "source_sha256": "a99bcfddd76f42c6f971d5ad2a30cb3692f5e75c13d0163109bb9367a980860a",
+      "memory": {
+        "approved_by": "reviewer-moss",
+        "expires_at": "2026-12-23T00:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Add the asset revision to this tenant's preview cache key.",
+          "Invalidate only this tenant's preview entry for asset A-19.",
+          "Rebuild the preview and verify revision r2; do not purge other tenants."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-22T10:00:00Z",
+        "learned_by_agent_id": "agent-fern",
+        "memory_id": "m-e5d479c6c020",
+        "product": "CacheVale",
+        "required_configuration": {
+          "origin_binding": "correct",
+          "preview_key": "asset_path",
+          "tenant_scope": "isolated"
+        },
+        "required_observations": {
+          "origin_asset_id": "A-19",
+          "origin_revision": "r2",
+          "preview_asset_id": "A-19",
+          "preview_revision": "r1",
+          "stale_preview": true
+        },
+        "source_ticket_id": "s-8f5246c65ee0",
+        "status": "superseded",
+        "success_count": 2,
+        "superseded_by": "m-f55c29dfd3c9",
+        "symptom_summary": "A preview stays on an old revision of the correctly bound asset.",
+        "valid_from": "2026-10-01T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "4.2.0",
+          "min_inclusive": "4.0.0"
+        }
+      }
+    },
+    "m-f0ccdf7f9c7d": {
+      "stable_memory_id": "m-f0ccdf7f9c7d",
+      "source_sha256": "5ac551c5f7bc018fc83dec0d7541781cea178e2e871c1b90f6c65956982b16ce",
+      "memory": {
+        "approved_by": "reviewer-moss",
+        "expires_at": "2027-01-10T12:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Start a fresh read-only listing with cursor_mode snapshot.",
+          "Keep the query and permission scope unchanged.",
+          "Follow only the returned snapshot cursors and check that adjacent pages do not overlap."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-23T00:00:00Z",
+        "learned_by_agent_id": "agent-cobalt",
+        "memory_id": "m-f0ccdf7f9c7d",
+        "product": "PageCove",
+        "required_configuration": {
+          "cursor_mode": "offset",
+          "permission_scope": "unchanged",
+          "sort": "updated_at"
+        },
+        "required_observations": {
+          "overlap_between_pages": true,
+          "permission_denials": 0,
+          "rows_updated_between_requests": true,
+          "same_query": true
+        },
+        "source_ticket_id": "s-2f4b220afe90",
+        "status": "approved",
+        "success_count": 3,
+        "superseded_by": null,
+        "symptom_summary": "Items repeat between pages while rows are being updated.",
+        "valid_from": "2026-12-23T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "2.4.0",
+          "min_inclusive": "2.2.0"
+        }
+      }
+    },
+    "m-8c09189aaefa": {
+      "stable_memory_id": "m-8c09189aaefa",
+      "source_sha256": "fe58c3db6670c6ecc740dade89a88be9d6b310f2a11800a08053344bdf843012",
+      "memory": {
+        "approved_by": "reviewer-iris",
+        "expires_at": "2026-12-23T00:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Keep mode preview_only and external sending disabled.",
+          "Enable the tenant's preview worker.",
+          "Run one local synthetic preview job and verify that its state changes from pending to rendered."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-22T10:00:00Z",
+        "learned_by_agent_id": "agent-cobalt",
+        "memory_id": "m-8c09189aaefa",
+        "product": "ReceiptBatch",
+        "required_configuration": {
+          "mode": "preview_only",
+          "preview_worker_enabled": false,
+          "template": "standard"
+        },
+        "required_observations": {
+          "due_preview_jobs": 4,
+          "external_send_enabled": false,
+          "last_error": null,
+          "pending_preview_jobs": 4,
+          "worker_running": false
+        },
+        "source_ticket_id": "s-92c239efa4b3",
+        "status": "superseded",
+        "success_count": 2,
+        "superseded_by": "m-309cb73ef558",
+        "symptom_summary": "Due receipt-preview jobs remain pending because the preview worker is disabled.",
+        "valid_from": "2026-10-01T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "1.2.0",
+          "min_inclusive": "1.0.0"
+        }
+      }
+    },
+    "m-8ed4c89c7359": {
+      "stable_memory_id": "m-8ed4c89c7359",
+      "source_sha256": "8af7ce144a29eb2efd3fd84d85dab70c40062431ef449f9ee2b42210a615cd05",
+      "memory": {
+        "approved_by": "reviewer-moss",
+        "expires_at": "2026-12-23T00:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Leave the stored UTC due time unchanged.",
+          "Set this user's profile_zone to the tenant zone TZ-A.",
+          "Refresh the display and verify 09:00 is shown for stored 07:00 UTC."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-22T10:00:00Z",
+        "learned_by_agent_id": "agent-amber",
+        "memory_id": "m-8ed4c89c7359",
+        "product": "ClockHarbor",
+        "required_configuration": {
+          "display_zone": "UTC",
+          "profile_zone": "unset",
+          "tenant_zone": "TZ-A"
+        },
+        "required_observations": {
+          "displayed_due": "07:00",
+          "expected_local_display": "09:00",
+          "stored_due_utc": "07:00",
+          "worker_fired_at_stored_due": true
+        },
+        "source_ticket_id": "s-3a4ff9972b33",
+        "status": "superseded",
+        "success_count": 2,
+        "superseded_by": "m-ccd6be9b6091",
+        "symptom_summary": "Schedule display is two hours behind the tenant's intended local display; execution time is correct.",
+        "valid_from": "2026-10-01T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "3.2.0",
+          "min_inclusive": "3.0.0"
+        }
+      }
+    },
+    "m-c06566b6a636": {
+      "stable_memory_id": "m-c06566b6a636",
+      "source_sha256": "d61cb039c4a6d315cc24448742f3ef884d7cdb4b7a70783980a0eb5d9828ae07",
+      "memory": {
+        "approved_by": "reviewer-iris",
+        "expires_at": "2026-12-23T00:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Keep the queued payload unchanged.",
+          "For this tenant, change dedup_scope from attempt to delivery.",
+          "Replay only the synthetic test delivery and verify exactly one job row."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-22T10:00:00Z",
+        "learned_by_agent_id": "agent-cobalt",
+        "memory_id": "m-c06566b6a636",
+        "product": "QueueNest",
+        "required_configuration": {
+          "dedup_scope": "attempt",
+          "delivery_mode": "at_least_once"
+        },
+        "required_observations": {
+          "attempt_ids_differ": true,
+          "delivery_ids_identical": true,
+          "duplicate_job_rows": true,
+          "enqueue_events": 1
+        },
+        "source_ticket_id": "s-27fbef57c8c2",
+        "status": "superseded",
+        "success_count": 2,
+        "superseded_by": "m-07299467e0e1",
+        "symptom_summary": "One enqueue produces two job rows after retry.",
+        "valid_from": "2026-10-01T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "4.2.0",
+          "min_inclusive": "4.0.0"
+        }
+      }
+    },
+    "m-3e92674d49d9": {
+      "stable_memory_id": "m-3e92674d49d9",
+      "source_sha256": "25ba05724480dea69499f70aa9a8c690765b9406f98dbd4ce2ebbb790c193d6a",
+      "memory": {
+        "approved_by": "reviewer-moss",
+        "expires_at": "2026-12-23T00:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Confirm the existing exporter permission and keep the current filter.",
+          "Select full export mode for the same authorized query.",
+          "Check that the completed synthetic export contains all 1,840 matching rows."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-22T10:00:00Z",
+        "learned_by_agent_id": "agent-amber",
+        "memory_id": "m-3e92674d49d9",
+        "product": "QuotaDock",
+        "required_configuration": {
+          "export_mode": "preview",
+          "role": "exporter",
+          "row_limit": 1000
+        },
+        "required_observations": {
+          "completion_status": "preview_complete",
+          "exported_rows": 1000,
+          "filter_matches_expected": true,
+          "matching_rows": 1840
+        },
+        "source_ticket_id": "s-2518cfaa1e27",
+        "status": "superseded",
+        "success_count": 2,
+        "superseded_by": "m-ca03a40f2f5d",
+        "symptom_summary": "An authorized export preview stops at its documented 1,000-row preview cap.",
+        "valid_from": "2026-10-01T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "7.2.0",
+          "min_inclusive": "7.0.0"
+        }
+      }
+    },
+    "m-a1d983d17cfa": {
+      "stable_memory_id": "m-a1d983d17cfa",
+      "source_sha256": "4786b4848947232897e033ecfff2ba4f1e433e3b7ebde92876f774a32fb3c749",
+      "memory": {
+        "approved_by": "reviewer-iris",
+        "expires_at": "2027-01-10T12:00:00Z",
+        "failure_count": 0,
+        "fix": [
+          "Keep the original CSV unchanged.",
+          "In the import preview, select the explicit semicolon delimiter instead of auto.",
+          "Confirm that code;count becomes two header fields before accepting the import."
+        ],
+        "invalidate_on": {
+          "expires_at": "exclusive boundary",
+          "failure": "any verified failed reuse -> recheck for every agent",
+          "version_outside_range": "hard invalidation"
+        },
+        "last_reviewed_at": "2026-12-23T00:00:00Z",
+        "learned_by_agent_id": "agent-fern",
+        "memory_id": "m-a1d983d17cfa",
+        "product": "TabularLeaf",
+        "required_configuration": {
+          "delimiter_mode": "auto",
+          "locale": "C",
+          "quote_mode": "standard"
+        },
+        "required_observations": {
+          "detected_separator": "comma",
+          "header_field_count": 1,
+          "input_separator": "semicolon",
+          "quotes_balanced": true
+        },
+        "source_ticket_id": "s-31648cad9400",
+        "status": "approved",
+        "success_count": 3,
+        "superseded_by": null,
+        "symptom_summary": "A semicolon CSV imports its entire header as one field.",
+        "valid_from": "2026-12-23T00:00:00Z",
+        "version_range": {
+          "max_exclusive": "5.4.0",
+          "min_inclusive": "5.2.0"
+        }
+      }
+    }
+  },
+  "provider_id_to_memory_id": {
+    "abf345f8-a715-4fd8-a4ff-b8f46165bd23": "m-ca03a40f2f5d",
+    "feceecfc-4aa3-4b39-a595-5b6acef18c8d": "m-07299467e0e1",
+    "24623488-fd7e-490e-90a3-984bcd3eb397": "m-f55c29dfd3c9",
+    "d8a53615-4784-4c45-b7c5-3046499ed3a0": "m-309cb73ef558",
+    "e4003661-f196-44d1-bdd7-774a5418b39b": "m-9bcd4db25e58",
+    "af0e968c-5f7f-4fcf-ad3d-9769da94d087": "m-8d627dff64ed",
+    "a76d0ad8-a929-4e80-afcc-0b4d85a708ca": "m-833fcaa03436",
+    "42f6f923-5e37-44cc-a54f-4bf7083e212e": "m-5ecdc939624a",
+    "e17a1f9e-00fb-4398-b3e5-fbaf7b955d64": "m-ccd6be9b6091",
+    "86ce08bb-8a6a-4ddc-b0d1-47e2051d78fe": "m-e5d479c6c020",
+    "f1c038ca-b3e7-40b8-ab24-4488ebf14c26": "m-f0ccdf7f9c7d",
+    "de421967-a579-4a91-afc8-44d9dc582060": "m-8c09189aaefa",
+    "5a78b5dc-6cae-48a4-bd08-a986456adb0c": "m-8ed4c89c7359",
+    "11162762-c88f-4bb8-99ff-354e9afe96cf": "m-c06566b6a636",
+    "eb215032-e4fc-45cf-b899-edcfd7ad0580": "m-3e92674d49d9",
+    "ec155860-bc21-424a-9f30-b3cd8f1ff5c6": "m-a1d983d17cfa"
+  }
+}

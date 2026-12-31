@@ -1,0 +1,76 @@
+{
+ "per_system": {
+  "no_memory": {
+   "outputs": 120,
+   "tokens_mean": 529,
+   "model_seconds_median": 1.3,
+   "model_calls_mean": 1
+  },
+  "nearest_memory": {
+   "outputs": 120,
+   "tokens_mean": 1054,
+   "model_seconds_median": 1.8,
+   "model_calls_mean": 1
+  },
+  "best_before": {
+   "outputs": 120,
+   "tokens_mean": 2723,
+   "model_seconds_median": 6.7,
+   "model_calls_mean": 1.325
+  },
+  "rules_only": {
+   "outputs": 120,
+   "tokens_mean": 0,
+   "model_seconds_median": 0,
+   "model_calls_mean": 0
+  }
+ },
+ "best_before_correct_escalations": {
+  "outputs": 10,
+  "tokens_mean": 2451,
+  "model_seconds_median": 4.9,
+  "model_calls_mean": 1
+ },
+ "best_before_correct_reuse": {
+  "outputs": 31,
+  "tokens_mean": 3161,
+  "model_seconds_median": 11,
+  "model_calls_mean": 2
+ },
+ "meko_search_seconds_median_over_40_tickets": 1.2,
+ "right_fix_in_top_five": [
+  18,
+  18
+ ],
+ "right_fix_ranked_first": [
+  9,
+  18
+ ],
+ "nearest_memory_called_reusable_expired": [
+  27,
+  54
+ ],
+ "best_before_reusable_but_asked": {
+  "total": 23,
+  "after_one_call": 20,
+  "after_two_calls": 3
+ },
+ "best_before_label_check_overruled_model": {
+  "outputs": 38,
+  "ended_in_right_decision": 38,
+  "recheck_to_use": 28,
+  "recheck_to_expired": 10
+ },
+ "best_before_use_answers": {
+  "total": 31,
+  "proposed_by_model": 3
+ },
+ "best_before_correct_of_3_by_locale": {
+  "de": 3,
+  "es": 3,
+  "fr": 3,
+  "ja": 0,
+  "vi": 3,
+  "vi-en": 0
+ }
+}
