@@ -132,4 +132,4 @@ The two decision files must stay unchanged:
 
 ## Voiceover
 
-The demo video narration is generated with ElevenLabs text-to-speech, an AI voice.
+The demo video narration is generated with ElevenLabs text-to-speech, an AI voice. The voice is an AI clone of the author's voice, used with his consent.
